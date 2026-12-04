@@ -1,348 +1,562 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wilhelm Braun | Homepage</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<!-- Import Google Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@800&family=Inter:wght@800&family=Oswald:wght@800&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-        .gradient-border { border-bottom: 1px solid rgba(226, 232, 240, 0.8); }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilhelm Braun | Theoretical Neuroscience</title>
+<meta name="description" content="Wilhelm Braun, junior research group leader at Kiel University. Theoretical neuroscience: early nervous systems in cnidarians and cubozoans, biologically plausible network dynamics, and numerical methods for neuronal models.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1020" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wilhelm Braun">
+<meta property="og:description" content="Theoretical neuroscience: modeling neural systems. Junior research group leader at Kiel University.">
+<meta property="og:url" content="https://wilhelmbraun.github.io/">
+<meta property="og:image" content="https://wilhelmbraun.github.io/images/wilhelm_2021.png">
+<link rel="canonical" href="https://wilhelmbraun.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232e43eb'/%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M16 9.5C13.6 13 11.4 16.6 9.6 21'/%3E%3Cpath d='M9.6 22.2C14 21.2 18.2 21.2 22.4 22.2'/%3E%3Cpath d='M23 21.4C22 17.6 19.6 13.6 16.6 10.4'/%3E%3C/g%3E%3Ccircle cx='16' cy='9.5' r='3.7' fill='%23fff'/%3E%3Ccircle cx='9' cy='22.4' r='3.3' fill='%23b9c2ff'/%3E%3Ccircle cx='23' cy='22.4' r='3.3' fill='%23e3e7ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..600&display=swap">
+<style>
+/* Design notes
+   Colour:  white page, deep-ink text, one family of blues for structure, links and the artwork.
+   Type:    Plus Jakarta Sans throughout. 800 for the name, 700 for headings, 400/500 for text.
+   Layout:  one grid from header to footer (label column + content column); one column below 760px.
+   Picture: the three-neuron artwork from the talk logo, static, beside the name on wide screens
+            and below it on smaller ones. */
 
-    <style>
-    body {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-    }
+:root{
+  --bg:#fff;--ink:#141830;--text:#2c3048;--muted:#585e76;--line:#e4e6ef;--soft:#f1f2f9;
+  --accent:#2e43eb;--on-accent:#fff;--nav:rgba(255,255,255,.84);
+  --n1:#2e43eb;--n2:#1b2a9a;--n3:#8a97ff;--nink:#141830;
+  --col:200px;--gap:clamp(28px,5vw,64px);
+  --text-end:calc(max((100vw - 1200px) / 2, 0px) + max(5vw, 20px) + var(--col) + var(--gap) + 35rem);
+  --art-w:clamp(260px, 100vw - var(--text-end) - 32px, 520px);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1020;--ink:#f0f2fb;--text:#cfd3e6;--muted:#9ba1bb;--line:#242a47;--soft:#171c36;
+    --accent:#8e9bff;--on-accent:#0d1020;--nav:rgba(13,16,32,.82);
+    --n1:#8e9bff;--n2:#5b6cff;--n3:#c7cdff;--nink:#e3e6f5;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,h4{margin:0;color:var(--ink);line-height:1.25;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:max(5vw,20px)}
+.grid{display:grid;grid-template-columns:var(--col) minmax(0,1fr);column-gap:var(--gap)}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Skip link and navigation */
+.skip{position:absolute;left:12px;top:-64px;z-index:100;padding:10px 16px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.nav{position:sticky;top:0;z-index:50;background:var(--nav);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .25s}
+.nav.stuck{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+.brand{flex:none;display:flex;align-items:center;gap:12px;min-height:44px;font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand svg{flex:none;width:28px;height:28px;border-radius:8px;box-shadow:0 0 0 1px var(--line)}
+.brand span{opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.nav.named .brand span{opacity:1;transform:none}
+.nav-links{position:relative;display:flex;min-width:0;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{display:flex;align-items:center;height:44px;padding:0 12px;font-size:15px;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .2s}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--ink)}
+.nav-links a:focus-visible{outline-offset:-6px}
+.nav-ind{position:absolute;left:0;bottom:5px;width:0;height:2px;border-radius:2px;background:var(--accent);opacity:0;transition:transform .35s cubic-bezier(.2,.7,.2,1),width .35s cubic-bezier(.2,.7,.2,1),opacity .2s}
+@media (max-width:760px){.nav-in{height:56px;gap:8px}.brand span{display:none}.nav-links{flex:1;margin-right:-12px}}
+
+/* Header */
+.hero{position:relative;overflow-x:clip;padding-block:clamp(40px,7vw,88px) clamp(36px,5vw,64px)}
+.hero .grid{align-items:center}
+.portrait{display:block;width:168px;height:168px;border-radius:50%;object-fit:cover;object-position:50% 30%;background:var(--soft);box-shadow:0 0 0 7px var(--soft)}
+h1{font-size:clamp(2.6rem,1.4rem + 4.2vw,4.6rem);font-weight:800;line-height:1;letter-spacing:-.035em}
+.tagline{margin-top:16px;font-size:clamp(1.125rem,1rem + .5vw,1.375rem);font-weight:500;line-height:1.35;color:var(--ink)}
+.role{margin-top:6px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none;transition:border-color .2s,color .2s,background-color .2s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+@media (max-width:760px){.portrait{width:96px;height:96px;margin:0 0 22px 7px}}
+
+/* Three-neuron artwork: below the intro on small screens, beside it from 1180px */
+.art{display:block;width:min(100%,300px);height:auto;margin-top:36px}
+.art .halo{opacity:.14}
+.art .f1{fill:var(--n1)}.art .f2{fill:var(--n2)}.art .f3{fill:var(--n3)}
+.art .axon{fill:none;stroke:var(--nink);stroke-width:2.5;stroke-linecap:round;opacity:.75}
+.art .s1,.art .s2,.art .s3{fill:none;stroke-linecap:round}
+.art .s1{stroke:var(--n1)}.art .s2{stroke:var(--n2)}.art .s3{stroke:var(--n3)}
+@media (min-width:761px){.art{grid-column:2;width:clamp(260px,38vw,380px);margin-top:44px}}
+@media (min-width:1180px){
+  .hero{display:flex;align-items:center;min-height:calc(var(--art-w) + 80px)}
+  .intro{max-width:35rem}
+  .art{position:absolute;top:50%;left:calc(var(--text-end) + 24px);width:var(--art-w);margin:0;transform:translateY(-50%)}
+}
+
+/* Sections */
+.sec>.grid{padding-block:clamp(52px,7vw,96px);border-top:1px solid var(--line)}
+.sec h2{align-self:start;font-size:clamp(1.5rem,1.2rem + 1vw,1.875rem);font-weight:700;letter-spacing:-.02em}
+@media (min-width:761px){.sec h2{position:sticky;top:96px}}
+@media (max-width:760px){.sec h2{margin-bottom:22px}}
+main p a:not(.btn){color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.lead{max-width:36em;font-size:clamp(1.125rem,1rem + .45vw,1.3125rem);line-height:1.6;color:var(--ink)}
+.sub{margin-bottom:20px;font-size:19px;font-weight:700;letter-spacing:-.01em}
+
+/* Dated rows: news, publications, CV */
+.rows{display:grid;gap:26px}
+.row{display:grid;grid-template-columns:6.5rem minmax(0,1fr);column-gap:20px}
+.when{font-size:15px;font-weight:600;line-height:1.7;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row h4{font-size:18px;font-weight:600;line-height:1.4;text-wrap:pretty}
+.row>div>p+p{margin-top:2px}
+.note{font-size:15px;color:var(--muted)}
+.nb{white-space:nowrap}
+@media (max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.when{margin-bottom:2px}}
+.news li:first-child .when::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--accent);vertical-align:1px}
+
+.pubs{gap:34px}
+.items{display:grid;gap:22px}
+.pub h4 a{color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s,color .2s}
+.pub h4 a:hover{color:var(--accent);background-size:100% 1.5px}
+.pub p{margin-top:5px;font-size:15px;color:var(--muted)}
+.pub b{font-weight:600;color:var(--text)}
+.pub p i{color:var(--text)}
+.more{margin-top:40px}
+
+/* Group: members as connected nodes */
+.people{display:grid;gap:24px}
+.person{position:relative;padding-left:28px}
+.person::before{content:"";position:absolute;left:0;top:7px;width:13px;height:13px;border:2px solid var(--accent);border-radius:50%;background:var(--bg)}
+.person h3{font-size:18px;font-weight:600}
+.person p{font-size:15px;color:var(--muted)}
+.person .period{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+@media (min-width:1000px){
+  .people{position:relative;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+  .people::before{content:"";position:absolute;top:6px;left:6px;width:calc((100% - 64px)*2/3 + 64px);height:1px;background:var(--line)}
+  .person{padding:30px 0 0}
+  .person::before{top:0}
+}
+
+/* CV and teaching */
+.cv .rows+.sub{margin-top:56px}
+.inst+.inst{margin-top:40px}
+.inst .sub{margin-bottom:16px}
+.courses{display:grid;gap:18px}
+.courses li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:baseline}
+.courses h4{font-size:17px;font-weight:600;line-height:1.4;text-wrap:pretty}
+.courses h4+p{font-size:15px;color:var(--muted)}
+.term{font-size:15px;font-weight:600;color:var(--accent);white-space:nowrap}
+@media (max-width:560px){.courses li{grid-template-columns:minmax(0,1fr)}.term{margin-top:2px}}
+
+/* Footer */
+.foot{border-top:1px solid var(--line)}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-block:20px 28px;font-size:15px;color:var(--muted)}
+.foot ul{display:flex;flex-wrap:wrap;gap:0 24px}
+.foot a{display:inline-block;padding-block:11px;color:var(--text);text-decoration:none}
+.foot a:hover{color:var(--accent)}
+
+@media print{
+  .nav,.art,.skip,.more{display:none}
+  body{font-size:11pt;color:#000;background:#fff}
+  .sec h2{position:static}
+  .sec>.grid{padding-block:18pt}
+  .row,.pub,.person,.courses li{break-inside:avoid}
+  a{text-decoration:none}
+}
 </style>
 </head>
+<body>
+<!--
+  Editing tips
+  - News: copy an <li class="row"> inside the News section; the newest item goes first.
+  - Publications: add an <li class="pub"> to the right year, or copy a whole <li class="row"> year block.
+    Your name is bolded in author lists with <b>Wilhelm Braun</b>.
+  - Group, CV and Teaching: copy the neighbouring block and change the text.
+-->
+<a class="skip" href="#main">Skip to content</a>
 
-<body class="bg-[#fafafa] text-slate-900">
-        <!-- Navigation Bar -->
-        <nav class="border-b border-slate-100 bg-white sticky top-0 z-50">
-            <div class="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
-                <div class="space-x-8 text-sm font-medium text-slate-600">
-                    <a href="#about" class="hover:text-indigo-600 transition">About</a>
-                    <a href="#news" class="hover:text-indigo-600 transition">News</a>
-                    <a href="#publications" class="hover:text-indigo-600 transition">Publications</a>
-                    <a href="#group" class="hover:text-indigo-600 transition">Group </a>
-                    <a href="#cv" class="hover:text-indigo-600 transition">CV</a>
-                    <a href="#teaching" class="hover:text-indigo-600 transition">Teaching </a>
-                  
-                </div>
-            </div>
-        </nav>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Wilhelm Braun, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2e43eb"/><g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round"><path d="M16 9.5C13.6 13 11.4 16.6 9.6 21"/><path d="M9.6 22.2C14 21.2 18.2 21.2 22.4 22.2"/><path d="M23 21.4C22 17.6 19.6 13.6 16.6 10.4"/></g><circle cx="16" cy="9.5" r="3.7" fill="#fff"/><circle cx="9" cy="22.4" r="3.3" fill="#b9c2ff"/><circle cx="23" cy="22.4" r="3.3" fill="#e3e7ff"/></svg>
+      <span>Wilhelm Braun</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#group">Group</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li class="nav-ind" aria-hidden="true"></li>
+    </ul>
+  </div>
+</nav>
 
-<header class="pt-12 pb-8 border-b border-slate-100">
-    <div class="max-w-4xl mx-auto px-6">
-     <h1 class="text-5xl font-semibold text-blue-900 mb-2">Wilhelm Braun</h1>
-
-       
-        <p class="text-lg text-slate-600 mt-2 uppercase tracking-[0.1em] font-medium">Theoretical Neuroscience: Modeling neural systems</p>
+<header id="top" class="hero">
+  <div class="wrap grid">
+    <img class="portrait" src="images/wilhelm_2021.png" width="168" height="168" alt="Wilhelm Braun">
+    <div class="intro">
+      <h1>Wilhelm Braun</h1>
+      <p class="tagline">Theoretical neuroscience: modeling neural systems</p>
+      <p class="role">Junior research group leader at Kiel University</p>
+      <ul class="links">
+        <li><a class="btn primary" href="mailto:wibr@tf.uni-kiel.de">Contact</a></li>
+        <li><a class="btn" href="https://scholar.google.com/citations?user=tA4Og3kAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+        <li><a class="btn" href="https://bsky.app/profile/wilhelmbraun.bsky.social" target="_blank" rel="noopener">Bluesky</a></li>
+        <li><a class="btn" href="https://orcid.org/0000-0002-9419-3311" target="_blank" rel="noopener">ORCID</a></li>
+      </ul>
     </div>
+    <!-- Three neurons connected in a triangle (artwork from the talk logo) -->
+    <svg class="art" viewBox="0 0 900 900" role="img" aria-label="Drawing of three neurons connected in a triangle">
+      <g class="halo">
+        <circle class="f1" cx="450" cy="230" r="150"/>
+        <circle class="f2" cx="220" cy="640" r="130"/>
+        <circle class="f3" cx="680" cy="640" r="135"/>
+      </g>
+      <g class="axon">
+        <path d="M450 230 C380 330 300 440 250 560"/>
+        <path d="M220 640 C340 610 480 600 590 628"/>
+        <path d="M680 640 C660 500 580 380 500 300"/>
+      </g>
+      <g class="s1">
+        <path d="M450 230 C440 170 410 130 380 80" stroke-width="7"/>
+        <path d="M418 140 C390 130 360 135 330 115" stroke-width="4"/>
+        <path d="M450 230 C480 170 520 140 560 100" stroke-width="7"/>
+        <path d="M450 230 C400 220 350 200 300 210" stroke-width="7"/>
+        <path d="M450 230 C510 225 560 235 610 215" stroke-width="7"/>
+        <path d="M450 230 C465 255 480 280 500 300" stroke-width="6"/>
+      </g>
+      <g class="f1">
+        <circle cx="380" cy="80" r="7"/><circle cx="330" cy="115" r="6"/><circle cx="560" cy="100" r="7"/>
+        <circle cx="300" cy="210" r="7"/><circle cx="610" cy="215" r="7"/><circle cx="500" cy="300" r="7"/>
+        <circle cx="450" cy="230" r="44"/>
+      </g>
+      <g class="s2">
+        <path d="M220 640 C170 650 130 690 80 700" stroke-width="6"/>
+        <path d="M130 688 C120 730 130 770 105 810" stroke-width="3.5"/>
+        <path d="M220 640 C210 700 230 760 210 820" stroke-width="6"/>
+        <path d="M220 640 C180 590 140 560 100 510" stroke-width="6"/>
+        <path d="M220 640 C270 690 320 720 360 770" stroke-width="6"/>
+        <path d="M220 640 C225 610 235 585 250 560" stroke-width="6"/>
+      </g>
+      <g class="f2">
+        <circle cx="80" cy="700" r="6"/><circle cx="105" cy="810" r="5"/><circle cx="210" cy="820" r="6"/>
+        <circle cx="100" cy="510" r="6"/><circle cx="360" cy="770" r="6"/><circle cx="250" cy="560" r="7"/>
+        <circle cx="220" cy="640" r="38"/>
+      </g>
+      <g class="s3">
+        <path d="M680 640 C730 650 770 690 820 700" stroke-width="6"/>
+        <path d="M770 688 C780 730 770 770 795 810" stroke-width="3.5"/>
+        <path d="M680 640 C690 700 670 760 690 820" stroke-width="6"/>
+        <path d="M680 640 C720 590 760 560 800 510" stroke-width="6"/>
+        <path d="M680 640 C630 690 580 720 540 770" stroke-width="6"/>
+        <path d="M680 640 C650 632 620 630 590 628" stroke-width="6"/>
+      </g>
+      <g class="f3">
+        <circle cx="820" cy="700" r="6"/><circle cx="795" cy="810" r="5"/><circle cx="690" cy="820" r="6"/>
+        <circle cx="800" cy="510" r="6"/><circle cx="540" cy="770" r="6"/><circle cx="590" cy="628" r="7"/>
+        <circle cx="680" cy="640" r="40"/>
+      </g>
+    </svg>
+  </div>
 </header>
-<!-- Buttons & Signal Ribbon Section -->
-<div class="relative pt-8">
-    <!-- The Button Row -->
-    <div class="max-w-4xl mx-auto px-6 flex flex-wrap justify-center gap-3 md:gap-4 mb-12">
-        <a href="mailto:wibr@tf.uni-kiel.de" class="bg-white border border-slate-200 text-slate-700 px-6 py-2 rounded-full text-sm font-medium hover:bg-gray-50 transition">Contact</a>
-        <a href="https://scholar.google.com/citations?user=tA4Og3kAAAAJ&hl=en" target="_blank"  class="bg-white border border-slate-200 text-slate-700 px-6 py-2 rounded-full text-sm font-medium hover:bg-gray-50 transition">Google Scholar</a>
-        <a href="https://bsky.app/profile/wilhelmbraun.bsky.social" class="bg-white border border-slate-200 text-slate-700 px-6 py-2 rounded-full text-sm font-medium hover:bg-gray-50 transition">Bluesky</a>
-        <a href="https://orcid.org/0000-0002-9419-3311" class="bg-white border border-slate-200 text-slate-700 px-6 py-2 rounded-full text-sm font-medium hover:bg-gray-50 transition">ORCID</a>
+
+<main id="main">
+
+  <section id="about" class="sec wrap">
+    <div class="grid">
+      <h2>About</h2>
+      <p class="lead">Hello and welcome! I am a researcher (junior research group leader / <i lang="de">Nachwuchsgruppenleiter</i>) based at Kiel University (CAU), Germany, where I am part of the Department of Electrical and Information Engineering. I currently work on early nervous systems in several model species (cnidarians, cubozoans) and functional biologically plausible network dynamics. I also have a background in applied mathematics, particularly in the numerical solution of SDEs and PDEs applied to neuronal modeling.</p>
     </div>
-  <!-- The "Modulated Signal" Background Strip -->
-    <div class="relative w-full overflow-hidden opacity-30">
-        <svg viewBox="0 0 1440 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
-            <path 
-                fill="none" 
-                stroke="#6366f1" 
-                stroke-width="3" 
-                stroke-linecap="round"
-                d="M0,100 C40,150 80,50 120,100 C160,150 200,50 240,100 C280,150 320,50 360,100 C400,150 440,50 480,100 C520,150 560,50 600,100 C640,150 680,50 720,100 C760,150 800,50 840,100 C880,150 920,50 960,100 C1000,150 1040,50 1080,100 C1120,150 1160,50 1200,100 C1240,150 1280,50 1320,100 C1360,150 1400,50 1440,100" 
-                stroke-dasharray="2,2" 
-                opacity="0.4" />
-            
-            <!-- The primary modulated wave (Single continuous path) -->
-            <path d="M0,100 Q30,150 60,100 T120,100 T180,100 T240,100 T300,100 T360,100 T420,100 T480,100 T540,100 T600,100 T660,100 T720,100 T780,100 T840,100 T900,100 T960,100 T1020,100 T1080,100 T1140,100 T1200,100 T1260,100 T1320,100 T1380,100 T1440,100" 
-            stroke="#6366f1" stroke-width="2" fill="none" />
+  </section>
 
-            <!-- The "Modulated Amplitude" overlay (Creates the swell effect) -->
-            <path d="M0,100 C150,180 300,20 450,100 C600,180 750,20 900,100 C1050,180 1200,20 1350,100" 
-            stroke="#8b5cf6" stroke-width="1.5" fill="none" opacity="0.6" />
-
-            <!-- A second high-frequency wave for texture -->
-            <path d="M0,100 Q20,80 40,100 T80,100 T120,100 T160,100 T200,100 T240,100 T280,100 T320,100 T360,100 T400,100 T440,100 T480,100 T520,100 T560,100 T600,100 T640,100 T680,100 T720,100 T760,100 T800,100 T840,100 T880,100 T920,100 T960,100 T1000,100 T1040,100 T1080,100 T1120,100 T1160,100 T1200,100 T1240,100 T1280,100 T1320,100 T1360,100 T1400,100 T1440,100" 
-            stroke="#a78bfa" stroke-width="1" fill="none" />
-        </svg>
+  <section id="news" class="sec wrap">
+    <div class="grid">
+      <h2>News</h2>
+      <ol class="rows news">
+        <li class="row">
+          <p class="when"><time datetime="2026-07">July 2026</time></p>
+          <div>
+            <p>We are organizing a workshop at CNS*2026. All details are on the <a href="https://sites.google.com/view/cns2026-workshop-eco/startseite" target="_blank" rel="noopener">workshop homepage</a>.</p>
+          </div>
+        </li>
+      </ol>
     </div>
-</div>
- 
+  </section>
 
-        <!-- Research Interests Section -->
-        <section id="about" class="py-16">
-            <div class="max-w-4xl mx-auto px-6">
-                <h2 class="text-2xl font-bold mb-8 text-slate-900">About</h2>
-                <p class="text-lg text-slate-700 leading-relaxed">
-Hello and welcome! I am a researcher (junior research group leader/ Nachwuchsgruppenleiter) based at Kiel University (CAU), Germany, where I am part of the Department of Electrical and Information Engineering. I currently work on early nervous systems in several model species (cnidarians, cubozoans) and functional biologically plausible network dynamics. I also have a background in applied mathematics, particularly in the numerical solution of SDEs and PDEs applied to neuronal modeling.
-                </p>
+  <section id="publications" class="sec wrap">
+    <div class="grid">
+      <h2>Selected publications</h2>
+      <div>
+        <ol class="rows pubs">
+          <li class="row">
+            <h3 class="when">2025</h3>
+            <ol class="items">
+              <li class="pub">
+                <h4><a href="https://www.nature.com/articles/s41598-025-88596-y" target="_blank" rel="noopener">Comparison of derivative-based and correlation-based methods to estimate effective connectivity in neural networks</a></h4>
+                <p>Niklas Laasch, <b>Wilhelm Braun</b>, Lisa Knoff, Jan Bielecki, Claus C. Hilgetag. <i>Scientific Reports</i></p>
+              </li>
+            </ol>
+          </li>
+          <li class="row">
+            <h3 class="when">2024</h3>
+            <ol class="items">
+              <li class="pub">
+                <h4><a href="https://www.biorxiv.org/content/10.1101/2024.06.25.600563v1" target="_blank" rel="noopener">A functional network model for body column neural connectivity in <i>Hydra</i></a></h4>
+                <p><b>Wilhelm Braun</b>, Sebastian Jenderny, Christoph Giez, Dijana Pavleska, Alexander Klimovich, Thomas C. G. Bosch, Karlheinz Ochs, Philipp Hövel, Claus C. Hilgetag. <i>bioRxiv preprint</i></p>
+              </li>
+            </ol>
+          </li>
+          <li class="row">
+            <h3 class="when">2022</h3>
+            <ol class="items">
+              <li class="pub">
+                <h4><a href="https://www.frontiersin.org/journals/computational-neuroscience/articles/10.3389/fncom.2022.943396/full" target="_blank" rel="noopener">One region to control them all - the surprising effectiveness of network control theory in predicting post-stroke recovery from aphasia</a></h4>
+                <p>Mariia Popova, Kayson Fakhar, <b>Wilhelm Braun</b>. <i>Frontiers in Computational Neuroscience</i></p>
+              </li>
+              <li class="pub">
+                <h4><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1009891" target="_blank" rel="noopener">High-frequency oscillations and sequence generation in two-population models of hippocampal region CA1</a></h4>
+                <p>with Raoul-Martin Memmesheimer. <i>PLOS Computational Biology</i></p>
+              </li>
+            </ol>
+          </li>
+          <li class="row">
+            <h3 class="when">2021</h3>
+            <ol class="items">
+              <li class="pub">
+                <h4><a href="https://link.springer.com/article/10.1007/s11571-021-09702-0" target="_blank" rel="noopener">Non-additive activity modulation during a decision making task involving tactic selection</a></h4>
+                <p>with Yoshiya Matsuzaka, Hajime Mushiake, Georg Northoff &amp; André Longtin. <i>Cognitive Neurodynamics</i></p>
+              </li>
+            </ol>
+          </li>
+          <li class="row">
+            <h3 class="when">2019</h3>
+            <ol class="items">
+              <li class="pub">
+                <h4><a href="https://elifesciences.org/articles/50084" target="_blank" rel="noopener">From single neurons to behavior in the jellyfish <i>Aurelia aurita</i></a></h4>
+                <p>Fabian Pallasdies, Sven Goedeke, <b>Wilhelm Braun</b>, Raoul-Martin Memmesheimer. <i>eLife</i></p>
+              </li>
+              <li class="pub">
+                <h4><a href="https://journals.aps.org/pre/abstract/10.1103/PhysRevE.99.032402" target="_blank" rel="noopener">Interspike interval correlations in networks of inhibitory <span class="nb">integrate-and-fire</span> neurons</a></h4>
+                <p>with André Longtin. <i>Physical Review E</i></p>
+              </li>
+            </ol>
+          </li>
+          <li class="row">
+            <h3 class="when">2017</h3>
+            <ol class="items">
+              <li class="pub">
+                <h4><a href="https://journals.aps.org/pre/abstract/10.1103/PhysRevE.95.052127" target="_blank" rel="noopener">Evolution of moments and correlations in nonrenewal escape-time processes</a></h4>
+                <p>with Rüdiger Thul and André Longtin. <i>Physical Review E</i></p>
+              </li>
+              <li class="pub">
+                <h4><a href="https://journals.aps.org/pre/abstract/10.1103/PhysRevE.95.012114" target="_blank" rel="noopener">Sign changes as a universal concept in first-passage-time calculations</a></h4>
+                <p>with Rüdiger Thul. <i>Physical Review E</i></p>
+              </li>
+            </ol>
+          </li>
+          <li class="row">
+            <h3 class="when">2015</h3>
+            <ol class="items">
+              <li class="pub">
+                <h4><a href="https://journals.aps.org/pre/abstract/10.1103/PhysRevE.91.052701" target="_blank" rel="noopener">First-passage times in <span class="nb">integrate-and-fire</span> neurons with stochastic thresholds</a></h4>
+                <p>with Rüdiger Thul and Paul C. Matthews. <i>Physical Review E</i></p>
+              </li>
+            </ol>
+          </li>
+        </ol>
+        <p class="more"><a class="btn" href="https://scholar.google.com/citations?user=tA4Og3kAAAAJ&amp;hl=en" target="_blank" rel="noopener">All publications on Google Scholar</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="group" class="sec wrap">
+    <div class="grid">
+      <h2>Group</h2>
+      <ul class="people">
+        <li class="person">
+          <h3>Ozan Can Okay</h3>
+          <p>Student assistant, jellyfish neural networks</p>
+        </li>
+        <li class="person">
+          <h3>Purna Chandra Reddy</h3>
+          <p>Student assistant, teaching innovation project</p>
+          <p class="period">December 2025 – September 2026</p>
+        </li>
+        <li class="person">
+          <h3>Sarah Götz</h3>
+          <p>Student assistant</p>
+          <p class="period">October 2025 – January 2026</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cv" class="sec wrap">
+    <div class="grid">
+      <h2>CV</h2>
+      <div class="cv">
+        <h3 class="sub">Positions</h3>
+        <ol class="rows">
+          <li class="row">
+            <p class="when">since 2025</p>
+            <div>
+              <h4>Junior Group Leader</h4>
+              <p>Kiel University (CAU Kiel), Faculty of Engineering, Department of Electrical and Information Engineering</p>
+              <p class="note">Affiliated with the Nanoelectronics group of Prof. Dr. Hermann Kohlstedt</p>
             </div>
-        </section>
-
-    
-        <!-- News Section -->
-        <section id="news" class="py-12 bg-slate-50/30">
-            <div class="max-w-4xl mx-auto px-6">
-                <h2 class="text-2xl font-bold mb-8 text-slate-900">News</h2>
-                <ul class="space-y-3 text-sm text-slate-700">
-                    <li><p class="text-s font-bold uppercase tracking-wider text-indigo-600 mb-1"> July 2026</p> <p class="text-lg text-slate-700 leading-relaxed">We are organizing a workshop at CNS*2026. <a href="https://sites.google.com/view/cns2026-workshop-eco/startseite" class="hover:underline underline-offset-4 hover:text-blue-600 transition duration-200">
-Here
-</a> is the homepage with all details.  </p></li>
-                   
-                </ul>
+          </li>
+          <li class="row">
+            <p class="when">2021–2025</p>
+            <div>
+              <h4>Research Assistant (Postdoctoral Researcher)</h4>
+              <p>Institute of Computational Neuroscience (ICNS), UKE Hamburg</p>
+              <p class="note">Mentor: Prof. Dr. Claus C. Hilgetag</p>
+              <p class="note">Guest research associate at ICNS since 2025</p>
             </div>
-        </section>
-
-
-
-    
-
-        <!-- Publications Section -->
-        <section id="publications" class="py-16 border-t border-slate-100">
-  <div class="max-w-4xl mx-auto px-6">
-            <h2 class="text-2xl font-bold mb-8 text-slate-900">Selected Publications</h2>
-            <div class="space-y-8">
-                <!-- Publication 1 -->
-                <div class="group">
-                    <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">2025</p>
-                    <h4 class="font-semibold text-lg group-hover:underline underline-offset-4 cursor-pointer transition-all">
-                        <a href="https://www.nature.com/articles/s41598-025-88596-y">Comparison of derivative-based and correlation-based methods to estimate effective connectivity in neural networks</a>
-                    </h4>
-                    <p class="text-sm text-slate-500 italic">Niklas Laasch, Wilhelm Braun, Lisa Knoff, Jan Bielecki, Claus C. Hilgetag, Published in Scientific Reports.</p>
-                </div>
-
-                            
-                <!-- Publication 2 -->
-                <div class="group">
-                    <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">2024</p>
-                    <h4 class="font-semibold text-lg group-hover:underline underline-offset-4 cursor-pointer transition-all">
-                        <a href="https://www.biorxiv.org/content/10.1101/2024.06.25.600563v1">A functional network model for body column neural connectivity in <i>Hydra</i></a>
-                    </h4>
-                    <p class="text-sm text-slate-500 italic"> Wilhelm Braun, Sebastian Jenderny, Christoph Giez, Dijana Pavleska, Alexander Klimovich, Thomas C. G. Bosch, Karlheinz Ochs, Philipp Hövel, Claus C. Hilgetag. bioRxiv preprint.</p>
-                </div>
-
-                <!-- Publication -->
-                <div class="group">
-                    <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">2022</p>
-                    <h4 class="font-semibold text-lg group-hover:underline underline-offset-4 cursor-pointer transition-all">
-                        <a href="https://www.frontiersin.org/journals/computational-neuroscience/articles/10.3389/fncom.2022.943396/full">One region to control them all - the surprising effectiveness of network control theory in predicting post-stroke recovery from aphasia</a>
-                    </h4>
-                    <p class="text-sm text-slate-500 italic">Mariia Popova, Kayson Fakhar, Wilhelm Braun. Published in Frontiers in Computational Neuroscience.</p>
-                </div>
-
-                <!-- Publication -->
-                <div class="group">
-                    <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">2022</p>
-                    <h4 class="font-semibold text-lg group-hover:underline underline-offset-4 cursor-pointer transition-all">
-                        <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1009891">High-frequency oscillations and sequence generation in two-population models of hippocampal region CA1</a>
-                    </h4>
-                    <p class="text-sm text-slate-500 italic">with Raoul-Martin Memmesheimer, Published in PLOS Computational Biology.</p>
-                </div>
-
-                <!-- Publication -->
-                <div class="group">
-                    <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">2021</p>
-                    <h4 class="font-semibold text-lg group-hover:underline underline-offset-4 cursor-pointer transition-all">
-                        <a href="https://link.springer.com/article/10.1007/s11571-021-09702-0">Non-additive activity modulation during a decision making task involving tactic selection</a>
-                    </h4>
-                    <p class="text-sm text-slate-500 italic">with Yoshiya Matsuzaka, Hajime Mushiake, Georg Northoff & André Longtin. Published in Cognitive Neurodynamics.</p>
-                </div>
-
-                <!-- Publication -->
-                <div class="group">
-                    <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">2019</p>
-                    <h4 class="font-semibold text-lg group-hover:underline underline-offset-4 cursor-pointer transition-all">
-                        <a href="https://elifesciences.org/articles/50084">From single neurons to behavior in the jellyfish Aurelia aurita</a>
-                    </h4>
-                    <p class="text-sm text-slate-500 italic">Fabian Pallasdies, Sven Goedeke, Wilhelm Braun, Raoul-Martin Memmesheimer. Published in eLife.</p>
-                </div>
-
-                     <!-- Publication -->
-                <div class="group">
-                    <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">2019</p>
-                    <h4 class="font-semibold text-lg group-hover:underline underline-offset-4 cursor-pointer transition-all">
-                        <a href="https://journals.aps.org/pre/abstract/10.1103/PhysRevE.99.032402">Interspike interval correlations in networks of inhibitory integrate-and-fire neurons</a>
-                    </h4>
-                    <p class="text-sm text-slate-500 italic">with André Longtin. Published in Physical Review E.</p>
-                </div>
-
-                <!-- Publication -->
-                <div class="group">
-                    <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">2017</p>
-                    <h4 class="font-semibold text-lg group-hover:underline underline-offset-4 cursor-pointer transition-all">
-                        <a href="https://journals.aps.org/pre/abstract/10.1103/PhysRevE.95.052127">Evolution of moments and correlations in nonrenewal escape-time processes</a>
-                    </h4>
-                    <p class="text-sm text-slate-500 italic">with Rüdiger Thul and André Longtin. Published in Physical Review E.</p>
-                </div>
-                
-                    <!-- Publication -->
-                      <div class="group">
-                    <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">2017</p>
-                    <h4 class="font-semibold text-lg group-hover:underline underline-offset-4 cursor-pointer transition-all">
-                        <a href="https://journals.aps.org/pre/abstract/10.1103/PhysRevE.95.012114">Sign changes as a universal concept in first-passage-time calculations</a>
-                    </h4>
-                    <p class="text-sm text-slate-500 italic">with Rüdiger Thul. Published in Physical Review E.</p>
-                </div>
-
-                <!-- Publication -->
-                <div class="group">
-                    <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">2015</p>
-                    <h4 class="font-semibold text-lg group-hover:underline underline-offset-4 cursor-pointer transition-all">
-                        <a href="https://journals.aps.org/pre/abstract/10.1103/PhysRevE.91.052701">First-passage times in integrate-and-fire neurons with stochastic thresholds</a>
-                    </h4>
-                    <p class="text-sm text-slate-500 italic">with Rüdiger Thul and Paul C. Matthews. Published in Physical Review E.</p>
-                </div>
+          </li>
+          <li class="row">
+            <p class="when">2017–2021</p>
+            <div>
+              <h4>Research Assistant (Postdoctoral Researcher)</h4>
+              <p>Institute of Genetics, University of Bonn</p>
+              <p class="note">Mentor: Prof. Dr. Raoul-Martin Memmesheimer</p>
             </div>
-        </section>
-
-            <!-- Group Section -->
-        <section id="group" class="py-12 bg-slate-50/30">
-            <div class="max-w-4xl mx-auto px-6">
-                <h2 class="text-2xl font-bold mb-8 text-slate-900">Group</h2>
-                <ul class="space-y-3 text-sm text-slate-700">
-                     
-                    <p class="text-lg text-slate-700 leading-relaxed">  <h3 class="text-lg font-bold mb-6 text-indigo-700">Ozan Can Okay</h3> (student assistant, jellyfish neural networks) </p>
-                     <p class="text-lg text-slate-700 leading-relaxed"> <h3 class="text-lg font-bold mb-6 text-indigo-700">Purna Chandra Reddy </h3> (student assistant, teaching innovation project December 2025-September 2026) </p>
-                     <p class="text-lg text-slate-700 leading-relaxed">  <h3 class="text-lg font-bold mb-6 text-indigo-700">Sarah Götz  </h3> (student assistant from October 2025-January 2026) </p>
-                </ul>
+          </li>
+          <li class="row">
+            <p class="when">2016–2017</p>
+            <div>
+              <h4>Research Assistant (Postdoctoral Researcher)</h4>
+              <p>Department of Physics, University of Ottawa, Neurodynamics Group</p>
+              <p class="note">Mentors: Prof. André Longtin and Prof. Georg Northoff</p>
             </div>
-        </section>
+          </li>
+        </ol>
 
-
-
-
-        <!-- CV / Experience Section -->
-        <section id="cv" class="py-16 border-t border-slate-100">
- 
-             <div class="max-w-4xl mx-auto px-6">
-            <h2 class="text-2xl font-bold mb-8 text-slate-900">CV</h2>
-            
-            <h3 class="text-lg font-bold mb-6 text-indigo-700 border-b border-slate-100 pb-2">Present and past positions</h3>
-            <div class="space-y-8">
-       <!-- Research Assistant 1 -->
-                <div>
-                    <p class="font-medium text-slate-900">Junior Group Leader</p>
-                    <p class="text-sm text-slate-600">Kiel University (CAU Kiel), Faculty of Engineering, Department of Electrical and Information Engineering | since 2025</p>
-                    <ul class="list-disc list-inside text-sm text-slate-600 mt-2 space-y-1 opacity-80">
-                        <li>Affiliated with the Nanoelectronics group of Prof. Dr. Hermann Kohlstedt</li>
- 			
-                    </ul>
-                </div>
-          <!-- Research Assistant 1 -->
-                <div>
-                    <p class="font-medium text-slate-900">Research Assistant (Postdoctoral Researcher)</p>
-                    <p class="text-sm text-slate-600">Institute of Computational Neuroscience (ICNS), UKE Hamburg | 2021 — 2025</p>
-                    <ul class="list-disc list-inside text-sm text-slate-600 mt-2 space-y-1 opacity-80">
-                        <li>Mentor: Prof. Dr. Claus C. Hilgetag</li>
- 			<li>I'm a guest research associate at ICNS since 2025.</li>
-                    </ul>
-                </div>
-
-                <!-- Research Assistant 1 -->
-                <div>
-                    <p class="font-medium text-slate-900">Research Assistant (Postdoctoral Researcher)</p>
-                    <p class="text-sm text-slate-600">Institute of Genetics, University of Bonn | 2017 — 2021</p>
-                    <ul class="list-disc list-inside text-sm text-slate-600 mt-2 space-y-1 opacity-80">
-                        <li>Mentor: Prof. Dr. Raoul-Martin-Memmesheimer</li>
-                    </ul>
-                </div>
-
-                <!-- Research Assistant 2 -->
-                <div>
-                    <p class="font-medium text-slate-900">Research Assistant (Postdoctoral Researcher)</p>
-                    <p class="text-sm text-slate-600">Department of Physics, University of Ottawa, Neurodynamics Group | 2016 — 2017</p>
-                    <ul class="list-disc list-inside text-sm text-slate-600 mt-2 space-y-1 opacity-80">
-                        <li>Mentors: Prof. André Longtin and Prof. Georg Northoff</li>
-                    </ul>
-                </div>
-
-
-            <div class="mb-12">
-                <h3 class="text-lg font-bold mb-6 text-indigo-700 border-b border-slate-100 pb-2">Education</h3>
-                <div class="space-y-8">
-                    <div>
-                        <p class="font-semibold text-slate-900">PhD in Mathematics</p>
-                        <p class="text-sm text-slate-600">University of Nottingham, UK | 2015</p>
-                          <p class="text-sm text-slate-600">Supervisors: Dr. Rüdiger Thul and Dr. P.C. Matthews</p>
-                    </div>
-                    <div>
-                        <p class="font-semibold text-slate-900">Master of Advanced Study (Part III of the Mathematical Tripos)</p>
-                        <p class="text-sm text-slate-600">University of Cambridge, Sidney Sussex College, UK | 2012</p>
-                    </div>
-
-                    <div>
-                        <p class="font-semibold text-slate-900">B.Sc. (Physics)</p>
-                        <p class="text-sm text-slate-600">University of Potsdam, Germany | 2011</p>
-                    </div>
-                </div>
+        <h3 class="sub">Education</h3>
+        <ol class="rows">
+          <li class="row">
+            <p class="when">2015</p>
+            <div>
+              <h4>PhD in Mathematics</h4>
+              <p>University of Nottingham, UK</p>
+              <p class="note">Supervisors: Dr. Rüdiger Thul and Dr. P.C. Matthews</p>
             </div>
+          </li>
+          <li class="row">
+            <p class="when">2012</p>
+            <div>
+              <h4>Master of Advanced Study (Part III of the Mathematical Tripos)</h4>
+              <p>University of Cambridge, Sidney Sussex College, UK</p>
             </div>
-        </section>
-
-        <!-- Teaching Section -->
-        <section id="teaching" class="py-16 border-t border-slate-100">
- 
-             <div class="max-w-4xl mx-auto px-6">
-            <h2 class="text-2xl font-bold mb-8 text-slate-900">Teaching</h2>
-            
-            <h3 class="text-lg font-bold mb-6 text-indigo-700 border-b border-slate-100 pb-2">Lectures and Seminars</h3>
-            <div class="space-y-8">
-                <div>
-                    <p class="font-medium text-slate-900">Kiel University</p>
-                    <ul class="list-disc list-inside text-sm text-slate-600 mt-2 space-y-1 opacity-80">
-                        <li>Grundgebiete der Elektrotechnik I and II (Introduction to Electrical Engineering I and II) (since summer 2025)</li>
-                         <li>Analysis of Scientific Papers (Seminar for master students) (winter 2025)</li>
-                        <li>Elektronische Bauelemente (Electronic Devices) (summer 2026)</li>
- 			
- 			
-                    </ul>
-                </div>
-                   
-            <div class="space-y-8">
-                <div>
-                    <p class="font-medium text-slate-900">University of Bonn</p>
-                    <ul class="list-disc list-inside text-sm text-slate-600 mt-2 space-y-1 opacity-80">
-                        <li>Teaching assistant for lecture 'Bioinformatics' and lecture 'Introduction to Theoretical Neuroscience'</li>        
-                    </ul>
-                </div>
-
-            <div class="space-y-8">
-                <div>
-                    <p class="font-medium text-slate-900">University of Nottingham</p>
-                    <ul class="list-disc list-inside text-sm text-slate-600 mt-2 space-y-1 opacity-80">
-                        <li>Teaching assistant for various undergraduate modules (Core Mathematics, Differential Equations & Fourier Analysis, Vector Calculus, Introduction to Numerical Methods, Practical Biomedical Modelling)</li>        
-                    </ul>
-                </div>
-                </div>
-        </section>
-        <!-- Footer -->
- <footer class="pt-12 border-t border-slate-100">
-    <div class="max-w-4xl mx-auto px-6 py-8">
-        <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
-
-                <p>© 2026 Wilhelm Braun</p>
-                <div class="flex space-x-6">
-                    <a href="https://www.linkedin.com/in/wilhelm-braun-02860062/" target="_blank" class="hover:text-indigo-600 transition-colors">LinkedIn</a>
-                    <a href="mailto:wibr@tf.uni-kiel.de" class="hover:text-indigo-600 transition-colors">Email</a>
-                </div>
+          </li>
+          <li class="row">
+            <p class="when">2011</p>
+            <div>
+              <h4>B.Sc. (Physics)</h4>
+              <p>University of Potsdam, Germany</p>
             </div>
-        </footer>
-    </main>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
+  <section id="teaching" class="sec wrap">
+    <div class="grid">
+      <h2>Teaching</h2>
+      <div>
+        <div class="inst">
+          <h3 class="sub">Kiel University</h3>
+          <ul class="courses">
+            <li>
+              <div><h4 lang="de">Grundgebiete der Elektrotechnik I and II</h4><p>Introduction to Electrical Engineering I and II</p></div>
+              <p class="term">since summer 2025</p>
+            </li>
+            <li>
+              <div><h4>Analysis of Scientific Papers</h4><p>Seminar for master students</p></div>
+              <p class="term">winter 2025</p>
+            </li>
+            <li>
+              <div><h4 lang="de">Elektronische Bauelemente</h4><p>Electronic Devices</p></div>
+              <p class="term">summer 2026</p>
+            </li>
+          </ul>
+        </div>
+        <div class="inst">
+          <h3 class="sub">University of Bonn</h3>
+          <p>Teaching assistant for the lectures ‘Bioinformatics’ and ‘Introduction to Theoretical Neuroscience’</p>
+        </div>
+        <div class="inst">
+          <h3 class="sub">University of Nottingham</h3>
+          <p>Teaching assistant for various undergraduate modules: Core Mathematics, Differential Equations &amp; Fourier Analysis, Vector Calculus, Introduction to Numerical Methods, Practical Biomedical Modelling</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Wilhelm Braun</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/wilhelm-braun-02860062/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="mailto:wibr@tf.uni-kiel.de">wibr@tf.uni-kiel.de</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+{ // Navigation: show the name once the big heading has scrolled away, and underline the section in view
+  const nav = document.querySelector('.nav');
+  const row = nav.querySelector('.nav-links');
+  const links = [...row.querySelectorAll('a')];
+  const ind = row.querySelector('.nav-ind');
+  const secs = links.map(a => document.getElementById(a.hash.slice(1)));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let cur = -2, queued = false;
+
+  const mark = i => {
+    if (i === cur) return;
+    cur = i;
+    links.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    if (i < 0) { ind.style.opacity = '0'; return; }
+    const a = links[i];
+    ind.style.opacity = '1';
+    ind.style.width = (a.offsetWidth - 24) + 'px';
+    ind.style.transform = 'translateX(' + (a.offsetLeft + 12) + 'px)';
+    if (row.scrollWidth > row.clientWidth + 1) {
+      row.scrollTo({ left: a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+    }
+  };
+  const spy = () => {
+    queued = false;
+    nav.classList.toggle('stuck', scrollY > 2);
+    const line = innerHeight * 0.3;
+    let i = -1;
+    secs.forEach((s, k) => { if (s.getBoundingClientRect().top <= line) i = k; });
+    if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) i = secs.length - 1;
+    mark(i);
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+  addEventListener('resize', () => { cur = -2; spy(); });
+  if (document.fonts) document.fonts.ready.then(() => { cur = -2; spy(); });
+  spy();
+
+  const nameWatch = new IntersectionObserver(([e]) => {
+    nav.classList.toggle('named', !e.isIntersecting && e.boundingClientRect.top < 0);
+  }, { rootMargin: '-64px 0px 0px 0px' });
+  nameWatch.observe(document.querySelector('h1'));
+}
+</script>
 </body>
 </html>
