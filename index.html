@@ -121,6 +121,8 @@ main p a:not(.btn){color:var(--accent);text-decoration-thickness:1px;text-underl
 .note{font-size:15px;color:var(--muted)}
 .nb{white-space:nowrap}
 @media (max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.when{margin-bottom:2px}}
+.news .row{grid-template-columns:8.75rem minmax(0,1fr)}
+@media (max-width:560px){.news .row{grid-template-columns:minmax(0,1fr)}}
 .news li:first-child .when::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--accent);vertical-align:1px}
 
 .pubs{gap:34px}
@@ -284,6 +286,12 @@ main p a:not(.btn){color:var(--accent);text-decoration-thickness:1px;text-underl
     <div class="grid">
       <h2>News</h2>
       <ol class="rows news">
+        <li class="row">
+          <p class="when"><time datetime="2026-12">December 2026</time></p>
+          <div>
+            <p>New preprint on arXiv with Sarah Götz and Hermann Kohlstedt: <a href="https://arxiv.org/abs/2612.13240" target="_blank" rel="noopener"><span class="nb">Modularity-preserving</span> growth in neural networks</a>.</p>
+          </div>
+        </li>
         <li class="row">
           <p class="when"><time datetime="2026-07">July 2026</time></p>
           <div>
